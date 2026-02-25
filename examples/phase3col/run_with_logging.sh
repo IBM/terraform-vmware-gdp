@@ -1,5 +1,10 @@
 #!/bin/bash
 
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Wrapper script that runs terraform with full logging
 # All output will be logged to logs/ directory
 
@@ -25,11 +30,11 @@ echo ""
 {
   echo "🚀 Starting Terraform init..."
   terraform init 2>&1
-  
+
   echo ""
   echo "🚀 Starting Terraform apply..."
   terraform apply -var-file=terraform.tfvars 2>&1
-  
+
   echo ""
   echo "=========================================="
   echo "Completed: $(date)"

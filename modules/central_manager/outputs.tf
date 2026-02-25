@@ -1,3 +1,8 @@
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 output "vm_name" {
   description = "The name of the deployed Guardium VM"
   value       = vsphere_virtual_machine.guardium.name

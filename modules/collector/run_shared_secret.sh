@@ -1,5 +1,10 @@
 #!/bin/bash
 
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 IP="$1"
 PASSWORD="$2"
 SHARED_SECRET="$3"

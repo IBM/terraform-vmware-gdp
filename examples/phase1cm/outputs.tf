@@ -1,3 +1,8 @@
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 output "vm_names" {
   description = "The names of all deployed Guardium VMs"
   value       = { for k, v in module.central_manager : k => v.vm_name }

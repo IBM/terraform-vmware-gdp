@@ -1,5 +1,10 @@
 #!/usr/bin/expect -f
 
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 set timeout 300
 
 # Inputs: IP, Password, Shared Secret

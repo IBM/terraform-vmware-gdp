@@ -1,3 +1,8 @@
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # vCenter Connection Details
 variable "vcenter_server" { type = string }
 variable "vcenter_username" { type = string }

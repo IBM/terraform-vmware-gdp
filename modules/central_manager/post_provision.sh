@@ -1,5 +1,10 @@
 #!/bin/bash
 
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Post-provisioning script for central_manager
 # This script reads directly from instances.json
 # Usage: post_provision.sh <instances.json> <vm_name> <terraform.tfvars> [log_file]
@@ -168,15 +173,15 @@ for ((i=1; i<=max_retries; i++)); do
     }
 
     log_output "✅ Shared secret and license setup completed."
-    
+
     # Extract values for notification (already extracted above, but ensure they're available)
     IP=$(grep network_interface_ip "$TEMP_TFVARS" | awk '{print $3}' | tr -d '"')
     PASSWORD=$(grep guardium_cli_password "$TEMP_TFVARS" | awk '{print $3}' | tr -d '"')
     SHARED_SECRET=$(grep guardium_shared_secret "$TEMP_TFVARS" | awk '{print $3}' | tr -d '"')
-    
+
     # Get the examples directory path (parent of terraform.tfvars location)
     EXAMPLES_DIR=$(dirname "$BASE_TFVARS")
-    
+
     log_output ""
     log_output "════════════════════════════════════════════════════════════════"
     log_output "⚠️  IMPORTANT: After Phase 1 completes:"
@@ -194,7 +199,7 @@ for ((i=1; i<=max_retries; i++)); do
     log_output "   cd $EXAMPLES_DIR/../phase3col && terraform init && terraform apply -var-file=terraform.tfvars"
     log_output "════════════════════════════════════════════════════════════════"
     log_output ""
-    
+
     break
   else
     log_output "❌ Attempt $i failed. Retrying in $retry_delay seconds..."

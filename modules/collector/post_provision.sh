@@ -1,5 +1,10 @@
 #!/bin/bash
 
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Post-provisioning script for collector
 # This script reads directly from instances.json
 # Usage: post_provision.sh <instances.json> <vm_name> <terraform.tfvars> [log_file]

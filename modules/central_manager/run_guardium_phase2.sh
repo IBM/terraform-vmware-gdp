@@ -1,4 +1,10 @@
 #!/bin/bash
+
+#
+# Copyright (c) IBM Corp. 2026
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # modules/central_manager/run_guardium_phase2.sh (VMware Version)
 # Wrapper script for Guardium Phase 2 configuration
 # Reads values from instances.json automatically, or accepts command-line arguments
@@ -18,7 +24,7 @@ find_phase1cm_dir() {
         "../../examples/phase1cm"
         "/examples/phase1cm"
     )
-    
+
     for path in "${search_paths[@]}"; do
         if [ -d "$path" ]; then
             echo "$path"
@@ -35,12 +41,12 @@ if [ -n "$PHASE1CM_DIR" ]; then
     mkdir -p "$LOGS_DIR"
     TIMESTAMP=$(date +%Y%m%d_%H%M%S)
     LOG_FILE="$LOGS_DIR/${TIMESTAMP}_phase2.log"
-    
+
     # Function to log output (both to console and file)
     log_output() {
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG_FILE"
     }
-    
+
     # Log script start
     {
         echo "=========================================="
@@ -70,7 +76,7 @@ find_instances_json() {
         "./instances.json"
         "../instances.json"
     )
-    
+
     for path in "${search_paths[@]}"; do
         if [ -f "$path" ]; then
             echo "$path"
@@ -84,11 +90,11 @@ find_instances_json() {
 extract_from_json() {
     local json_file="$1"
     local vm_name="${2:-}"
-    
+
     if [ ! -f "$json_file" ]; then
         return 1
     fi
-    
+
     # Use Python to extract values (more reliable than jq which might not be installed)
     python3 <<EOF
 import json
@@ -97,7 +103,7 @@ import sys
 try:
     with open("$json_file", 'r') as f:
         instances = json.load(f)
-    
+
     # If vm_name specified, find that instance, otherwise use first
     instance = None
     if "$vm_name":
@@ -107,14 +113,14 @@ try:
                 break
     else:
         instance = instances[0] if instances else None
-    
+
     if not instance:
         sys.exit(1)
-    
+
     ip = instance.get('network_interface_ip', '')
     password = instance.get('guardium_cli_password', '')
     shared_secret = instance.get('guardium_shared_secret', '')
-    
+
     print(f"{ip}|{password}|{shared_secret}")
 except Exception as e:
     sys.exit(1)
@@ -140,22 +146,22 @@ elif [ -n "$INSTANCES_JSON" ]; then
     # Read from instances.json (default behavior)
     log_output "🔍 Reading parameters from instances.json..."
     log_output "✅ Found instances.json at: $INSTANCES_JSON"
-    
+
     # Extract values - use first instance if no vm_name specified
     VALUES=$(extract_from_json "$INSTANCES_JSON" "")
     if [ $? -ne 0 ] || [ -z "$VALUES" ]; then
         log_output "❌ Error: Failed to extract values from instances.json"
         exit 1
     fi
-    
+
     IFS='|' read -r IP FINAL_PASSWORD SHARED_SECRET <<< "$VALUES"
-    
+
     if [ -z "$IP" ] || [ -z "$FINAL_PASSWORD" ] || [ -z "$SHARED_SECRET" ]; then
         log_output "❌ Error: Missing required values in instances.json"
         log_output "   Required: network_interface_ip, guardium_cli_password, guardium_shared_secret"
         exit 1
     fi
-    
+
     log_output "📋 Using values from instances.json:"
     log_output "   IP: $IP"
     log_output "   Password: [HIDDEN]"
